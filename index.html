@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PETMaster - English Vocabulary</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<header>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            P
+        </div>
+
+        <div class="logo-text">
+
+            <h2>
+                PET<span>Master</span>
+            </h2>
+
+            <p>
+                Learn Words And Pass The Exam
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <div class="coins">
+
+            🪙
+
+            <strong id="coins">
+                0
+            </strong>
+
+            <span>
+                / 30000
+            </span>
+
+        </div>
+
+
+        <div class="profile">
+            👤
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+    <!-- HOME -->
+
+    <section
+        class="hero"
+        id="home"
+    >
+
+        <div class="hero-left">
+
+            <span class="badge">
+                🚀 YOUR ENGLISH JOURNEY
+            </span>
+
+
+            <h1>
+
+                Learn words.
+
+                <br>
+
+                <span>
+                    Pass PET.
+                </span>
+
+            </h1>
+
+
+            <p>
+                Learn useful vocabulary, memorize new words
+                and test your English knowledge.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <button
+                    class="learn-main-btn"
+                    onclick="openLearnWords()"
+                >
+                    📚 Learn Words
+                </button>
+
+
+                <button
+                    class="exam-main-btn"
+                    onclick="startExam()"
+                >
+                    📝 Start Exam
+                </button>
+
+
+                <button
+                    class="shop-main-btn"
+                    onclick="openShop()"
+                >
+                    🛒 Do‘kon
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="score-card">
+
+            <div
+                class="progress-circle"
+                id="circle"
+            >
+
+                <div class="progress-inside">
+
+                    <strong id="progressPercent">
+                        0%
+                    </strong>
+
+                    <span>
+                        Progress
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-info">
+
+                <div>
+
+                    <span>
+                        Learned
+                    </span>
+
+                    <strong id="learnedCount">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Words
+                    </span>
+
+                    <strong id="totalWords">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- LEARN WORDS -->
+
+    <section
+        class="learn-page"
+        id="learnPage"
+    >
+
+        <button
+            class="back-btn"
+            onclick="closeLearnWords()"
+        >
+            ← Back
+        </button>
+
+
+        <div class="learn-heading">
+
+            <span class="mini-title">
+                📖 PET VOCABULARY
+            </span>
+
+            <h2>
+                Learn Words
+            </h2>
+
+            <p>
+                Learn and memorize your vocabulary.
+            </p>
+
+        </div>
+
+
+        <div class="learn-top">
+
+            <div class="learn-count">
+                📚 Your Words
+            </div>
+
+            <div
+                class="word-count"
+                id="wordCounter"
+            >
+                0 words
+            </div>
+
+        </div>
+
+
+        <div
+            class="words"
+            id="learnWordsList"
+        >
+        </div>
+
+    </section>
+
+
+
+    <!-- VOCABULARY EXAM -->
+
+    <section
+        class="exam-section"
+        id="examSection"
+    >
+
+        <div class="exam-heading">
+
+            <div>
+
+                <span class="mini-title">
+                    🧠 KNOWLEDGE TEST
+                </span>
+
+                <h2>
+                    Vocabulary Exam
+                </h2>
+
+                <p>
+                    Choose the correct Uzbek translation.
+                </p>
+
+            </div>
+
+
+            <div class="question-number">
+
+                <span id="questionNumber">
+                    1
+                </span>
+
+                /10
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            class="exam-card"
+            id="examCard"
+        >
+
+            <div
+                class="question-word"
+                id="questionWord"
+            >
+                Ready?
+            </div>
+
+
+            <p class="question-text">
+                What does this word mean?
+            </p>
+
+
+            <div
+                class="answers"
+                id="answers"
+            >
+            </div>
+
+
+            <button
+                class="next-btn"
+                onclick="nextQuestion()"
+            >
+                Next Question →
+            </button>
+
+        </div>
+
+
+
+        <div
+            class="result"
+            id="result"
+        >
+
+            <div class="result-icon">
+                🏆
+            </div>
+
+
+            <h2 id="resultTitle">
+                Excellent!
+            </h2>
+
+
+            <p id="resultText">
+            </p>
+
+
+            <button
+                onclick="startExam()"
+            >
+                Try Again
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SHOP -->
+
+    <section
+        class="shop-page"
+        id="shopPage"
+    >
+
+        <button
+            class="back-btn"
+            onclick="closeShop()"
+        >
+            ← Back
+        </button>
+
+
+        <div class="learn-heading">
+
+            <span class="mini-title">
+                🛒 PETMASTER SHOP
+            </span>
+
+            <h2>
+                Do‘kon
+            </h2>
+
+            <p>
+                Coinlaringiz orqali mahsulot sotib oling.
+            </p>
+
+        </div>
+
+
+        <div class="shop-grid">
+
+
+            <!-- COLA -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="cola.png" alt="">
+                </div>
+
+
+                <h3>
+                    Cola
+                </h3>
+
+
+                <p>
+                    🪙 30000 coin
+                </p>
+
+
+                <button
+                    onclick="buyProduct('Cola', 30000)"
+                >
+                    Sotib olish
+                </button>
+
+            </div>
+
+
+
+            <!-- BOUNTY -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="images (1).jpg" alt="">
+                </div>
+
+
+                <h3>
+                    Bounty
+                </h3>
+
+
+                <p>
+                    🪙 15000 coin
+                </p>
+
+
+                <button
+                    onclick="buyProduct('Bounty', 15000)"
+                >
+                    Sotib olish
+                </button>
+
+            </div>
+
+
+
+            <!-- BRUNI -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="images.jpg" alt="">
+                </div>
+
+
+                <h3>
+                    Bruni katta paket
+                </h3>
+
+
+                <p>
+                    🪙 25000 coin
+                </p>
+
+
+                <button
+                    onclick="buyProduct('Bruni katta paket', 25000)"
+                >
+                    Sotib olish
+                </button>
+
+            </div>
+
+
+
+            <!-- MOXITO -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="moxito.webp" alt="">
+                </div>
+
+
+                <h3>
+                    Moxito
+                </h3>
+
+
+                <p>
+                    🪙 30000 coin
+                </p>
+
+
+                <button
+                    onclick="buyProduct('Moxito', 30000)"
+                >
+                    Sotib olish
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<footer>
+
+    <p>
+        © 2026 PETMaster • Learn English smarter 🚀
+    </p>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
